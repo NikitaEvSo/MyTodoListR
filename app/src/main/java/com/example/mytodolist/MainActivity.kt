@@ -2,16 +2,20 @@ package com.example.mytodolist
 
 import android.content.Context
 import android.os.Bundle
+
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -25,8 +29,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,15 +72,29 @@ fun ToDoItem(
     onDelete: () -> Unit
 ) {
     Row(
-        modifier = Modifier.padding(8.dp)
+        modifier = Modifier
+            .padding(2.dp)
+            .clip(RoundedCornerShape(topStartPercent = 10, topEndPercent = 10, bottomEndPercent = 20, bottomStartPercent = 20))
+            .background(Color(109, 246, 127, 255))
+            .padding(8.dp)
+            , verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
+
             text = item.text,
             modifier = Modifier.weight(1f),
-            fontSize = 18.sp
+            fontSize = 18.sp,
+            softWrap = true,
+
+
         )
-        Button(onClick = onDelete) {
-            Text("Del")
+        Button(onClick = onDelete
+            ) {
+            Text(text = "X",
+                textAlign = TextAlign.Center,
+                fontSize = 25.sp,
+                fontWeight = FontWeight.Bold,
+            )
         }
     }
 }
@@ -85,7 +109,7 @@ fun InputText(send: (String) -> Unit) {
             value = inputText,
             onValueChange = { inputText = it },
             label = { Text("Введи текст здесь") },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).clip(shape = RoundedCornerShape(topStartPercent = 30, topEndPercent = 0))
         )
 
         Button(
@@ -95,7 +119,13 @@ fun InputText(send: (String) -> Unit) {
                     inputText = ""
                 }
             },
-            modifier = Modifier.padding(start = 8.dp)
+            modifier = Modifier.clip(shape = RoundedCornerShape(topEndPercent = 20)).background(color = Color(
+                102,
+                79,
+                163,
+                255
+            )
+            ).padding(bottom = 8.dp)
         ) {
             Text("ADD")
         }
@@ -110,7 +140,13 @@ fun OutputList(
     list: List<Item>,
     onDelete: (Item) -> Unit
 ) {
-    LazyColumn {
+    LazyColumn(modifier = Modifier.padding(bottom = 10.dp).clip(shape  = RoundedCornerShape(topEndPercent = 0, topStartPercent = 0, bottomStartPercent = 5, bottomEndPercent = 5)).background(color = Color(
+        42,
+        128,
+        0,
+        255
+    )
+    )) {
         items(
             items = list,
             key = { it.id }
